@@ -6,6 +6,8 @@ interface IClient extends Document {
   email: string;
   company: string;
   status: ClientStatus;
+  createdAt: Date;
+  updatedAt: Date;
 }
 
 const schema = new Schema<IClient>(
