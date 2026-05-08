@@ -3,10 +3,10 @@
 import { useRouter, useSearchParams } from "next/navigation";
 
 const filters = [
-  { label: "All",      value: "all"      },
-  { label: "Active",   value: "active"   },
+  { label: "All", value: "all" },
+  { label: "Active", value: "active" },
   { label: "Inactive", value: "inactive" },
-  { label: "Pending",  value: "pending"  },
+  { label: "Pending", value: "pending" },
 ];
 
 export default function StatusFilter() {
@@ -33,7 +33,7 @@ export default function StatusFilter() {
           className={`px-3 py-1.5 rounded-md text-sm font-medium transition-colors duration-200 cursor-pointer ${
             current === value
               ? "bg-indigo-600 text-white shadow-sm"
-              : "text-gray-600 hover:bg-gray-200 hover:text-gray-900"
+              : "text-gray-600 hover:bg-indigo-200 hover:text-indigo-900"
           }`}
         >
           {label}

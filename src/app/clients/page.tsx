@@ -3,6 +3,7 @@ import { connectDB } from "@/lib/db";
 import ClientModel from "@/lib/models/client.model";
 import ClientsTable from "@/components/ClientsTable";
 import StatusFilter from "@/components/StatusFilter";
+import FadeIn from "@/components/FadeIn";
 import type { Client, ClientStatus } from "@/lib/data";
 
 const VALID_STATUSES = new Set<ClientStatus>(["active", "inactive", "pending"]);
@@ -29,18 +30,22 @@ export default async function ClientsPage({
 
   return (
     <div className="space-y-5">
-      <div className="flex items-center justify-between">
-        <div>
-          <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Clients</h1>
-          <p className="text-sm text-gray-500 mt-0.5">
-            {clients.length} client{clients.length !== 1 ? "s" : ""}
-          </p>
+      <FadeIn delay={0}>
+        <div className="flex items-center justify-between">
+          <div>
+            <h1 className="text-2xl font-bold text-gray-900 tracking-tight">Clients</h1>
+            <p className="text-sm text-gray-500 mt-0.5">
+              {clients.length} client{clients.length !== 1 ? "s" : ""}
+            </p>
+          </div>
+          <Suspense>
+            <StatusFilter />
+          </Suspense>
         </div>
-        <Suspense>
-          <StatusFilter />
-        </Suspense>
-      </div>
-      <ClientsTable clients={clients} />
+      </FadeIn>
+      <FadeIn delay={100}>
+        <ClientsTable key={status ?? "all"} clients={clients} />
+      </FadeIn>
     </div>
   );
 }
